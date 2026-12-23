@@ -1,5 +1,6 @@
-const prefix='forma52-'+self.registration.scope,version=prefix+'-v4'
+const prefix='forma52-'+self.registration.scope,version=prefix+'-v5'
 const assets=['./','./index.html','./forma.css','./data.js','./app.js','./manifest.webmanifest','./icon192.png','./icon512.png']
+assets.push(...'weighted-dip cable-fly pec-deck incline-machine-press incline-dumbbell-press dip seated-press military-press lateral-raise cable-raise machine-press reverse-fly face-pull pulldown weighted-pullup supported-row cable-row back-extension shrug pullover dumbbell-row pullup pushdown overhead-extension preacher-curl ez-curl hammer-curl reverse-curl incline-curl rope-curl leg-press hack-squat seated-leg-curl lying-leg-curl leg-extension adduction abduction standing-calf seated-calf split-squat leg-raise cable-crunch crunch rollout bench sumo squat'.split(' ').map(name=>'./exercises/'+name+'.jpg'))
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==version)await caches.delete(k);await clients.claim()})()))
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(caches.open(version).then(async c=>await c.match(e.request,{ignoreSearch:true})||await fetch(e.request)))})

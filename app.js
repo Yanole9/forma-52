@@ -36,28 +36,70 @@ function plate(i,total,groups){
  <text y="78" font-size="20">${i<0?'Занять':'1-й підхід'}</text></g></svg>`
 }
 
+const illustration=new Map(Object.entries({
+ 'Бруси з додатковою вагою':'weighted-dip',
+ 'Зведення рук у кросовері':'cable-fly',
+ 'Метелик на груди':'pec-deck',
+ 'Жим на верх грудей у тренажері':'incline-machine-press',
+ 'Жим гантелей під кутом 30°':'incline-dumbbell-press',
+ 'Бруси з власною вагою':'dip',
+ 'Жим гантелей сидячи 75°':'seated-press',
+ 'Армійський жим стоячи':'military-press',
+ 'Підйоми гантелей убік':'lateral-raise',
+ 'Відведення руки в блоці':'cable-raise',
+ 'Жим плечима у тренажері':'machine-press',
+ 'Задня дельта в тренажері':'reverse-fly',
+ 'Тяга каната до обличчя':'face-pull',
+ 'Тяга верхнього блока':'pulldown',
+ 'Підтягування з вагою':'weighted-pullup',
+ 'Тяга з упором грудьми':'supported-row',
+ 'Тяга блока сидячи':'cable-row',
+ 'Гіперекстензія 45°':'back-extension',
+ 'Шраги з гантелями':'shrug',
+ 'Пуловер у кросовері':'pullover',
+ 'Тяга з опорою однією рукою':'dumbbell-row',
+ 'Підтягування без ваги':'pullup',
+ 'Розгинання з канатом':'pushdown',
+ 'Розгинання над головою':'overhead-extension',
+ 'Згинання на лаві Скотта':'preacher-curl',
+ 'Згинання з EZ-грифом':'ez-curl',
+ 'Молотки з гантелями':'hammer-curl',
+ 'Зворотні згинання з EZ-грифом':'reverse-curl',
+ 'Згинання рук на похилій лаві':'incline-curl',
+ 'Молотки на блоці з канатом':'rope-curl',
+ 'Жим ногами':'leg-press',
+ 'Гак-присідання':'hack-squat',
+ 'Згинання ніг сидячи':'seated-leg-curl',
+ 'Згинання ніг лежачи':'lying-leg-curl',
+ 'Розгинання ніг':'leg-extension',
+ 'Зведення ніг сидячи':'adduction',
+ 'Розведення ніг сидячи':'abduction',
+ 'Литки стоячи':'standing-calf',
+ 'Литки сидячи':'seated-calf',
+ 'Болгарські присідання':'split-squat',
+ 'Підйоми ніг у висі':'leg-raise',
+ 'Скручування в кросовері':'cable-crunch',
+ 'Скручування на лаві':'crunch',
+ 'Ролик для преса':'rollout',
+ 'Жим з паузою':'bench',
+ 'Тяга сумо':'sumo',
+ 'Присідання':'squat'
+}))
 function poster(day){
- // Paths share the same frame and use the paper colour for cut lines.
- const lifts=[
- `<path d="M15 151H176V162H15zM24 162H37V201H24zM151 162H164V201H151zM23 49H32V151H23z"/>
- <path d="M43 144L37 133 41 122 56 118 68 128 84 120 120 115 146 130 195 112 211 117 216 130 198 181 216 193 215 199 177 199 181 182 190 136 154 152 126 150 113 141 89 145 72 151Z"/>
- <path d="M68 135L80 98 89 85 85 43 99 41 111 88 97 118 86 137Z"/>
- <path class="cut" d="M67 136L78 109M101 88L88 116 85 127M127 138L143 146M189 130L201 125 189 171"/>
- <circle cx="91" cy="41" r="37"/><circle class="cut" cx="91" cy="41" r="28"/><circle fill="#eee" cx="91" cy="41" r="7"/>`,
- `<path d="M117 13L132 15 137 30 131 45 142 51 158 54 170 68 154 99 151 116 191 123 210 140 217 186 237 199 194 199 184 151 132 143 112 143 58 152 46 198 4 198 25 185 32 136 47 123 90 115 87 99 72 68 86 54 106 49 111 43 105 27Z"/>
- <path d="M74 65L70 87 81 166 98 166 95 91 84 61M168 65L172 87 161 166 144 166 147 91 158 61"/>
- <path class="cut" d="M83 71L91 95 95 152M159 71L151 95 147 152M100 83L121 91 142 83M105 108H137M66 131L45 140 38 175M175 131L198 140 205 175"/>
- <path d="M0 159H240V166H0zM2 122H23V201H2zM28 130H39V194H28zM217 122H238V201H217zM202 130H212V194H202z"/>`,
- `<path d="M142 19L164 20 173 31 171 43 178 51 169 53 165 65 150 64 142 80 117 112 158 112 173 122 171 137 150 182 178 193 176 200 121 200 122 184 137 137 81 147 60 141 53 127 56 110 88 55 105 43 131 40Z"/>
- <path d="M82 143L120 150 102 187 118 197H77L81 181 91 159 65 141M90 55L59 84 68 95 111 81 132 48Z"/>
- <path class="cut" d="M113 73L80 89 68 86M100 120L153 123 140 169M67 136L100 130M128 63L146 53"/>
- <circle cx="105" cy="44" r="42"/><circle class="cut" cx="105" cy="44" r="32"/><circle fill="#eee" cx="105" cy="44" r="8"/>`
- ]
- return `<svg class="lift" aria-hidden="true" viewBox="0 0 240 204">${lifts[day]}</svg>`
+ const slug=['bench','sumo','squat'][day]
+ return `<img class="lift" src="exercises/${slug}.jpg" alt="">`
 }
-function fig(n){
-let pose=/Бруси/.test(n)?'32 14 39 33 38 45 52 48M32 17L18 26 23 34M32 17 46 26 41 34M12 34H26M37 34H54M16 34V54M50 34V54':/Гіпер/.test(n)?'54 14 32 32 9 50M34 33H24L43 51M8 46L15 53M46 21L48 29':/Метелик|Зведення рук/.test(n)?'35 14 35 33 23 51M35 33L46 51M35 19L15 24 30 30M35 19L55 24 40 30':/Армійський|Жим гантелей сидячи|Жим плечима/.test(n)?'35 20 35 36 22 51M35 36L48 51M35 24L19 24 20 6H50L51 24 35 24M15 5H55':/Підтяг/.test(n)?'35 14 35 34 33 49M35 22L14 14 19 5H51L56 14 35 22':/Зведення ніг|Розведення ніг/.test(n)?'35 14 35 31 17 36 17 49M35 31L53 36 53 49M21 32H49':/Литки|Шраги/.test(n)?'35 14 35 32 28 48 35 51M35 32L42 48 49 51M22 30L35 16 48 30':/Гак|Болгарські/.test(n)?'24 16 27 36 49 35 45 50H56M14 8L23 43':/Жим на верх|Жим гантелей під/.test(n)?'18 20 31 39 49 39 55 52M23 26L39 9M13 22L26 44H47M31 9H49':/Згинання ніг лежачи/.test(n)?'12 32 34 33 48 30 54 13M10 38H55M45 13H61':/Розгинання ніг/.test(n)?'21 13 21 32 41 32 59 24M13 38H42M57 19L62 30':/Скручування|Ролик/.test(n)?'18 29 32 41 44 25 58 41M16 44H60':/Тяга блока|Тяга з опорою/.test(n)?'20 14 22 38 51 38 57 49M21 19L32 29 48 23H66':/Жим з|Жим лег/.test(n)?'17 35 39 35 52 35 62 50 M29 35 30 15 M10 41H47M17 41V53M42 41V53 M16 15H45':/Сумо|сумо/.test(n)?'31 14 41 32 23 36 13 51 M41 32 52 36 61 51M32 18V43M9 43H62':/Прис/.test(n)?'31 13 43 35 21 35 26 51 H16M33 18 23 23 31 16M13 16H55':/ногами/.test(n)?'12 22 23 43 39 27 54 33M10 30L18 49H30M49 13L60 43':/висі/.test(n)?'33 19 33 41 48 36 59 26M33 21L23 6H43L33 21M12 6H55':/Згинання ніг/.test(n)?'22 12 20 32 41 32 34 49M10 37H45M28 47L40 51':/верхнього/.test(n)?'30 21 29 39 48 39 49 52M30 23 17 8H45L30 23M30 8V2':/упором|опорою/.test(n)?'23 15 17 37 37 37 44 51M22 20 33 29 50 20M50 20H65M14 42H33':/дельта|убік/.test(n)?'35 14 35 34 25 52M35 34 45 52M7 20H63M7 16V24M63 16V24':/Розгинання/.test(n)?'26 14 28 35 21 52M28 35 37 52M27 18 33 29 45 39M45 39V4':'28 14 28 34 21 52M28 34 37 52M28 18 34 29 47 16M42 12 52 20'
-let [x,y]=pose.split(' ');return '<svg width="65" height="58" viewBox="0 0 70 58" style="background:#252525;border-radius:8px"><circle cx="'+x+'" cy="'+(+y-6)+'" r="5" fill="#eeeeee"/><path d="M'+pose+'" fill="none" stroke="#dddddd" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 55H60" stroke="#777777"/></svg>'}
+function fig(name,zoom=false){
+ const slug=illustration.get(name)
+ if(!slug)return ''
+ const img=`<img class="exercise-img" src="exercises/${slug}.jpg" alt="" loading="lazy">`
+ return zoom?`<button class="zoom" aria-label="Збільшити зображення вправи «${esc(name)}»" onclick="showExercise(this)">${img}</button>`:img
+}
+function showExercise(button){
+ $('exerciseTitle').textContent=button.nextElementSibling.querySelector('h3').textContent
+ $('exercisePreview').src=button.querySelector('img').src
+ $('preview').showModal()
+}
 function go(p,i=-1){page=p;id=i;if(i>=0){week=Math.floor(i/3);if(!db.logs[i])db.logs[i]=make(i);save()}draw();scrollTo(0,0)}
 function draw(){let i=next(),total=logs().length
 $('nav').innerHTML=tabs.map((n,j)=>`<button class="${j==page?'active':''}" onclick="go(${j})">${ic(j)}${n}</button>`).join('')
@@ -134,7 +176,7 @@ function resetDraft(){
 }
 
 function session(){let l=cur(),all=l.groups.flatMap(g=>g.sets),done=all.filter(x=>x.ok).length
-return `<div class="flex back"><button aria-label="Назад" class=icon onclick="go(0)">${ic(6)}</button><small>Тиждень ${Math.floor(id/3)+1} · День ${'АБВ'[id%3]}</small></div><div class="poster ${id%3===2?'squat':''}"><h1>${days[id%3]}</h1>${poster(id%3)}</div><div class=track><div style="width:${done/Math.max(1,all.length)*100}%"></div></div><div class=row><small>${done} з ${all.length} підходів</small><small>${l.done?'Виконано':'Зберігається автоматично'}</small></div>`+actions(l)+l.groups.map((g,i)=>`<section class=exercise><div class=flex><span class=ordinal>${String(i+1).padStart(2,'0')}</span>${fig(g.name)}<div><h3>${esc(g.name)}</h3><small>${g.sets.length} підх. · ${g.sets.map(x=>x.reps).join(' / ')} повт.</small></div></div>${toolsFor(g,i)}${/Бруси|Підтягування/.test(g.name)?"<p>Вказуй лише додаткову вагу. Без обтяження введи 0.</p>":""}<div class=set><small>№</small><small>кг</small><small>Повтори</small><small>RPE</small>${ic(5,18)}</div>`+g.sets.map((x,j)=>{
+return `<div class="flex back"><button aria-label="Назад" class=icon onclick="go(0)">${ic(6)}</button><small>Тиждень ${Math.floor(id/3)+1} · День ${'АБВ'[id%3]}</small></div><div class="poster ${id%3===2?'squat':''}"><h1>${days[id%3]}</h1>${poster(id%3)}</div><div class=track><div style="width:${done/Math.max(1,all.length)*100}%"></div></div><div class=row><small>${done} з ${all.length} підходів</small><small>${l.done?'Виконано':'Зберігається автоматично'}</small></div>`+actions(l)+l.groups.map((g,i)=>`<section class=exercise><div class=flex><span class=ordinal>${String(i+1).padStart(2,'0')}</span>${fig(g.name,true)}<div><h3>${esc(g.name)}</h3><small>${g.sets.length} підх. · ${g.sets.map(x=>x.reps).join(' / ')} повт.</small></div></div>${toolsFor(g,i)}${/Бруси|Підтягування/.test(g.name)?"<p>Вказуй лише додаткову вагу. Без обтяження введи 0.</p>":""}<div class=set><small>№</small><small>кг</small><small>Повтори</small><small>RPE</small>${ic(5,18)}</div>`+g.sets.map((x,j)=>{
 let step=f=>`<div class=step><button aria-label="Зменшити" onclick="adjust(${i},${j},'${f}',-1)">−</button><input aria-label="${f=='r'?'Повтори':'Вага'}" inputmode=decimal value="${x[f]}" onchange="edit(this,${i},${j},'${f}')"><button aria-label="Збільшити" onclick="adjust(${i},${j},'${f}',1)">+</button></div>`
 return `<div class="set ${x.ok?'done':''}"><small>${j+1}</small>${step('w')}${step('r')}<input inputmode=decimal placeholder="${x.rpe}" value="${x.eff}" aria-label="Фактичний RPE" onchange="edit(this,${i},${j},'eff')"><button aria-label="Виконано" class=check onclick="mark(${i},${j})">${ic(5)}</button></div><small>${x.target?'План '+x.target+' кг · ':''}${x.reps} повт. · до RPE ${x.rpe}${x.old?' · Було '+esc(x.old):''}</small>`}).join('')+(l.done?'':`<div class=row style="margin-top:12px"><button class=mini onclick="extra(${i},1)">+ Підхід</button><button class=mini onclick="extra(${i},0)">− Останній</button></div>`)+'</section>').join('')+actions(l)+`<textarea placeholder="Нотатка про тренування" oninput="cur().note=this.value;save()">${esc(l.note)}</textarea>`+(l.done?`<p>Зміна бази за заняття: +${l.bump} кг</p><button class=primary onclick="reopen()">Редагувати результат</button>`:`<p>Для підвищення бази вкажи фактичний RPE першого важкого підходу. Сірі цифри показують межу.</p><button class="primary finish" onclick="finish()">Завершити тренування</button><button class="mini" style="margin:16px auto" onclick="resetDraft()">Відновити заняття за планом</button>`)}
 function edit(el,g,j,f){let x=at(g,j),v=el.value.trim().replace(',','.');if(cur().done||v===''&&f=='r'||v!==''&&(!Number.isFinite(+v)||+v<0||+v>(f=='eff'?10:999)||f=='r'&&(!Number.isInteger(+v)||+v<1)||f=='eff'&&+v<1)){el.value=x[f];return}x[f]=el.value=v===''?'':num(+v);if(x.w==='')x.ok=false;save()}

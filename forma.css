@@ -58,11 +58,11 @@ details{border-block-start:1px solid #333}
 .badge{width:32px;font-size:22px;color:#bbb}
 .upcoming{background:#191919;box-shadow:inset 3px 0 #eee}
 .back{margin:-4px 0 12px}
-.poster{gap:0;background:#eee;color:#090909;padding:12px 4%;overflow:hidden}
+.poster{gap:0;background:#000;color:#fff;padding:12px 4%;overflow:hidden}
 .poster h1{width:56%;margin:0;font-size:clamp(38px,10vw,92px)}
 .poster.squat h1{font-size:min(7.6vw,76px)}
-.lift{width:42%;max-height:248px;fill:#090909}
-.cut{fill:none;stroke:#eee;stroke-width:3}
+.lift{width:42%;max-height:248px;object-fit:contain}
+
 .track{margin:16px 0 8px;background:#333;height:4px}
 .track div{height:100%;background:white}
 .actions{margin:12px 0}
@@ -127,3 +127,7 @@ body:has(dialog[open]){overflow:hidden}
  .cols label,.history,summary small{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){button,summary,summary svg{transition:none}}
+
+.exercise-img{display:block;flex:none;width:clamp(60px,18vw,88px);aspect-ratio:1;border-radius:8px}
+.zoom{padding:0;flex:none;cursor:zoom-in;background:#000}
+#exercisePreview{display:block;margin:12px auto 0;width:100%;max-height:65dvh;object-fit:contain;background:#000;border-radius:10px}
